@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/background"
+    >
+
+    <Button
+        android:id="@+id/btnBuyChickens"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Покупка кур" />
+
+    <Button
+        android:id="@+id/btnEggs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Данные о яйценоскости"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnOtherExpenses"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Прочие расходы"
+        android:layout_marginTop="12dp" />
+
+
+</LinearLayout>
