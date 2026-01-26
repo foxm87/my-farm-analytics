@@ -19,8 +19,7 @@ class BuyChickenActivity : AppCompatActivity() {
     private lateinit var tvDate: TextView
     private lateinit var tvLastRecords: TextView
 
-    private val dateFormat =
-        SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+    private val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,15 +31,13 @@ class BuyChickenActivity : AppCompatActivity() {
         tvLastRecords = findViewById(R.id.tvLastRecords)
 
         tvDate.text = "Дата: ${dateFormat.format(Date())}"
+
         loadLastRecords()
     }
 
     fun saveData(view: View) {
-        val countText = etCount.text.toString()
-        val amountText = etAmount.text.toString().replace(',', '.')
-
-        val count = countText.toIntOrNull()
-        val amount = amountText.toDoubleOrNull()
+        val count = etCount.text.toString().toIntOrNull()
+        val amount = etAmount.text.toString().replace(',', '.').toDoubleOrNull()
 
         if (count == null || amount == null) {
             Toast.makeText(this, "Введите корректные данные", Toast.LENGTH_SHORT).show()
@@ -73,17 +70,22 @@ class BuyChickenActivity : AppCompatActivity() {
                 .getLastFive("Куры")
 
             tvLastRecords.text =
-                if (records.isEmpty()) "Нет данных"
-                else records.joinToString("\n") {
-                    "${it.date} — ${it.amount} ₽ (${it.description})"
+                if (records.isEmpty()) {
+                    "Нет данных"
+                } else {
+                    records.joinToString("\n") {
+                        "${it.date} — ${it.amount} 🪙 (${it.description})"
+                    }
                 }
         }
     }
 
     fun goMain(view: View) {
-        startActivity(Intent(this, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-        })
+        startActivity(
+            Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+        )
         finish()
     }
 }

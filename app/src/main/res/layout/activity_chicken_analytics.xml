@@ -10,14 +10,14 @@
         android:id="@+id/tvExpense"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Расход: 0 ₽"
+        android:text="Расход: 0 🪙"
         android:textSize="18sp" />
 
     <TextView
         android:id="@+id/tvProfit"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Прибыль: 0 ₽"
+        android:text="Прибыль: 0 🪙"
         android:textSize="18sp"
         android:layout_marginTop="8dp" />
 
@@ -25,12 +25,11 @@
         android:id="@+id/tvNetProfit"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Чистая прибыль: 0 ₽"
+        android:text="Чистая прибыль: 0 🪙"
         android:textStyle="bold"
         android:textSize="20sp"
         android:layout_marginTop="12dp" />
 
-    <!-- ✅ КНОПКА ТОЛЬКО ЗДЕСЬ -->
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

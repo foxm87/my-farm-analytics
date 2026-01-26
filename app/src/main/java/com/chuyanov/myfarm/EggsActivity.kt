@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.chuyanov.myfarm.data.AppDatabase
 import com.chuyanov.myfarm.data.FinanceEntity
+import com.chuyanov.myfarm.utils.MONEY_ICON
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
@@ -36,14 +37,8 @@ class EggsActivity : AppCompatActivity() {
 
         tvDate.text = "Дата: ${dateFormat.format(Date())}"
 
-        // 🔥 РЕАКЦИЯ НА ВВОД
-        etEggs.addTextChangedListener(SimpleTextWatcher {
-            calculateProfit()
-        })
-
-        etPrice.addTextChangedListener(SimpleTextWatcher {
-            calculateProfit()
-        })
+        etEggs.addTextChangedListener(SimpleTextWatcher { calculateProfit() })
+        etPrice.addTextChangedListener(SimpleTextWatcher { calculateProfit() })
 
         loadLastRecords()
     }
@@ -53,7 +48,7 @@ class EggsActivity : AppCompatActivity() {
         val priceText = etPrice.text.toString()
 
         if (eggsText.isBlank() || priceText.isBlank()) {
-            tvProfit.text = "Прибыль: 0 ₽"
+            tvProfit.text = "Прибыль: 0 $MONEY_ICON"
             return
         }
 
@@ -61,7 +56,7 @@ class EggsActivity : AppCompatActivity() {
         val pricePerTen = priceText.toDoubleOrNull() ?: 0.0
 
         val profit = round((pricePerTen / 10 * eggs) * 100) / 100
-        tvProfit.text = "Прибыль: $profit ₽"
+        tvProfit.text = "Прибыль: $profit $MONEY_ICON"
     }
 
     fun saveData(view: View) {
@@ -92,7 +87,7 @@ class EggsActivity : AppCompatActivity() {
 
             etEggs.text.clear()
             etPrice.text.clear()
-            tvProfit.text = "Прибыль: 0 ₽"
+            tvProfit.text = "Прибыль: 0 $MONEY_ICON"
 
             loadLastRecords()
         }
@@ -107,7 +102,7 @@ class EggsActivity : AppCompatActivity() {
             tvLastRecords.text =
                 if (records.isEmpty()) "Нет данных"
                 else records.joinToString("\n") {
-                    "${it.date} — ${it.amount} ₽ (${it.description})"
+                    "${it.date} — ${it.amount} $MONEY_ICON (${it.description})"
                 }
         }
     }

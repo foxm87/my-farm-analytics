@@ -19,8 +19,7 @@ class OtherExpensesActivity : AppCompatActivity() {
     private lateinit var tvDate: TextView
     private lateinit var tvLastRecords: TextView
 
-    private val dateFormat =
-        SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+    private val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,9 +35,8 @@ class OtherExpensesActivity : AppCompatActivity() {
         loadLastRecords()
     }
 
-    // 🔥 ВАЖНО: public + View параметр
     fun saveData(view: View) {
-        val amountText = etAmount.text.toString()
+        val amountText = etAmount.text.toString().replace(',', '.')
         val note = etNote.text.toString()
 
         if (amountText.isBlank() || note.isBlank()) {
@@ -46,10 +44,16 @@ class OtherExpensesActivity : AppCompatActivity() {
             return
         }
 
+        val amount = amountText.toDoubleOrNull()
+        if (amount == null) {
+            Toast.makeText(this, "Некорректная сумма", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         val entity = FinanceEntity(
             category = "Куры",
             type = "Расход",
-            amount = amountText.toDouble(),
+            amount = amount,
             description = note,
             date = dateFormat.format(Date())
         )
@@ -73,9 +77,12 @@ class OtherExpensesActivity : AppCompatActivity() {
                 .getLastFive("Куры")
 
             tvLastRecords.text =
-                if (records.isEmpty()) "Нет данных"
-                else records.joinToString("\n") {
-                    "${it.date} — ${it.amount} ₽ (${it.description})"
+                if (records.isEmpty()) {
+                    "Нет данных"
+                } else {
+                    records.joinToString("\n") {
+                        "${it.date} — ${it.amount} 🪙 (${it.description})"
+                    }
                 }
         }
     }

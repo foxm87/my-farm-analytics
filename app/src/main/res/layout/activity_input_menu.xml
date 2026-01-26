@@ -2,18 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
     android:orientation="vertical"
     android:padding="24dp"
-    android:background="@drawable/background"
-    >
+    android:background="@drawable/background">
 
     <Button
         android:id="@+id/btnChickens"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Куры" />
-
-
 
 </LinearLayout>

@@ -32,35 +32,25 @@ class ChickenAnalyticsActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val dao = AppDatabase.getDatabase(applicationContext).financeDao()
 
-            // ✅ ВСЕ расходы по курам (покупка + прочие)
-            val expenses = dao.getSumByCategoryAndType(
-                category = "Куры",
-                type = "Расход"
-            )
-
-            // ✅ ВСЯ прибыль от яиц
-            val profit = dao.getSumByCategoryAndType(
-                category = "Куры",
-                type = "Прибыль"
-            )
+            val expenses = dao.getSumByCategoryAndType("Куры", "Расход")
+            val profit = dao.getSumByCategoryAndType("Куры", "Прибыль")
 
             val netProfit = round((profit - expenses) * 100) / 100
 
-            tvExpense.text = "Расход: $expenses ₽"
-            tvProfit.text = "Прибыль: $profit ₽"
-            tvNetProfit.text = "Чистая прибыль: $netProfit ₽"
+            tvExpense.text = "Расход: $expenses 🪙"
+            tvProfit.text = "Прибыль: $profit 🪙"
+            tvNetProfit.text = "Чистая прибыль: $netProfit 🪙"
 
             tvNetProfit.setTextColor(
                 when {
-                    netProfit > 0 -> Color.parseColor("#2E7D32") // зелёный
-                    netProfit < 0 -> Color.parseColor("#C62828") // красный
+                    netProfit > 0 -> Color.parseColor("#2E7D32")
+                    netProfit < 0 -> Color.parseColor("#C62828")
                     else -> Color.GRAY
                 }
             )
         }
     }
 
-    // ✅ КНОПКА ТОЛЬКО ЗДЕСЬ
     fun goMain(view: View) {
         val intent = Intent(this, MainActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
